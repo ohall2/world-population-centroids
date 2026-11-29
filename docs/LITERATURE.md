@@ -344,3 +344,72 @@ Att göra före inlämning till *Annals*: gå igenom de 114 (och ett urval av
 fulltextträffarna) och klassificera vad som mäts (befolkning, ekonomi,
 utsläpp, bebyggelse), skala, period, om sensorbytet 2013 passeras och om
 resultatet valideras mot folkräkning. Komplettera med Google Scholar.
+
+### 13.1 Fördjupad genomgång (2026-11-29)
+
+**Sökning.** OpenAlex, titel och abstract, vidare termer än i §13:
+ljus = "nighttime light(s)", "night-time light(s)", "night light(s)", DMSP, VIIRS;
+centrum = gravity center/centre, center/centre of gravity, standard
+deviation(al) ellipse, mean center/centre, centroid, barycenter/barycentre.
+199 träffar (`docs/literature/ntl_centre_broad.json` på Mac, data/literature;
+kodningen i `docs/literature/ntl_centre_coded.csv`).
+
+**Urval och kodning.** Varje post är läst (abstract, eller titel när abstract
+saknas i OpenAlex, 24 poster) och kodad efter vad centrumet eller ellipsen
+beräknas för. Uteslutna (69) är poster där nattljus bara är en kovariat eller
+där "centroid" betyder något annat (sensorkalibrering, moln, bränder,
+markklassning, dubbletter av v1-datamängden).
+
+| Centrum eller ellips för | Antal |
+|---|---|
+| Stad, bebyggelse, urbanisering | 70 |
+| Koldioxid, energi, elförbrukning | 37 |
+| Ekonomi, BNP, regional utveckling | 16 |
+| Annat (fiske, gasfacklor, aerosol mot BNP, odling) | 5 |
+| Befolkning | 2 |
+| **Summa som räknar tyngdpunkt eller ellips ur nattljus** | **130** |
+
+Av de 130 är 87 publicerade 2022–2026, 37 2018–2021 och 6 före 2018.
+106 gäller Kina. 38 använder DMSP och 68 täcker en period som går över
+sensorbytet 2013 (enligt årtal och sensorer i abstract). Medianperioden är
+19 år (95 poster med period i abstract).
+
+**Befolkning.** Bara två av de 130 beräknar befolkningens centrum ur nattljus:
+Hall m.fl. 2019 (Scientific Data) och "Monitoring Population Evolution in
+China Using Time-Series DMSP/OLS Nightlight Imagery" (2018). Den första
+validerar läget i tvärsnitt mot svensk folkräkning, den andra validerar
+befolkningsrastret, inte förflyttningen.
+
+**Validering.** Ingen av de 130 prövar förflyttningen av centrum mot
+folkräkning eller annan oberoende källa. Där validering nämns gäller den
+avgränsning av bebyggelse (andel rätt, kappa) eller skattning av utsläpp,
+alltså nivåer i ett år.
+
+**Utanför OpenAlex (kinesiska tidskrifter).** Webbsökning på kinesiska gav två
+studier som jämför ljusets tyngdpunkt med befolkningens tyngdpunkt ur
+statistik. De är de närmaste föregångarna till vårt test och ska citeras.
+- Huang X., Zhao J., Meng Q., Hao J., Sun Z. 2019. 基于夜间灯光数据的快速城镇化地区城市扩展与重心演变分析——以河南省为例 (Urban expansion and gravity
+  evolution in rapid urbanization areas based on nighttime light data, Henan).
+  *World Regional Studies* 28(1):79–89. DMSP och VIIRS. Ljusets tyngdpunkt
+  rör sig mot nordost, i samma riktning som den ekonomiska tyngdpunkten men
+  tydligt avvikande från befolkningens.
+- Xu J., Yan M., Shen B. 2025. 五大城市群人口—经济—夜间灯光耦合协调度时空特征.
+  *Geospatial Information* 23(5):39–45. doi:10.3969/j.issn.1672-4623.2025.05.008.
+  Tyngdpunkterna för ljus och befolkning är mer kopplade än övriga par, men
+  i Peking–Tianjin–Hebei och Pärlflodsdeltat glider de isär över tid.
+Ingen av dem prövar förflyttningen mot ett felmått eller på kommunnivå.
+Detaljerna är hämtade från tidskrifternas sidor och inte lästa i fulltext.
+
+**Begränsningar.** OpenAlex täcker kinesiska tidskrifter dåligt. Dong m.fl.
+2020 och Wang m.fl. 2026, som manuset citerar, och de två studierna ovan finns
+inte bland träffarna. 130 är därför ett lägsta antal. Google Scholar och CNKI
+kan inte frågas automatiskt härifrån.
+
+**Följd för manuset.** (1) Meningen "an assumption that, to our knowledge,
+has not been tested" måste ändras. Antagandet har prövats för provinser och
+stadsregioner med statistisk befolkning, med blandat resultat (Huang m.fl.
+2019; Xu m.fl. 2025), men inte förflyttningen mot ett lägesfel och inte på
+kommunnivå. (2) Litteraturen bör beskrivas med talen ovan. De flesta studier
+mäter tyngdpunkt för urbanisering, utsläpp eller ekonomi. Vårt resultat
+gäller direkt de få som tolkar förflyttningen som omfördelning av befolkning,
+och indirekt alla som tolkar små förflyttningar utan felmått.
