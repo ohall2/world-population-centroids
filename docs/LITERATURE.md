@@ -300,3 +300,47 @@ Niedomysl m.fl. 2017) gör tidskriften till ett naturligt forum.
 
 Slutsats oförändrad: ingen studie jämför förflyttningen av ljusets och
 befolkningens tyngdpunkt. I manuset formuleras luckan som "to our knowledge".
+
+## 13. Hur många studier använder nattljusets tyngdpunkt? (OpenAlex, 2026-11-29)
+
+Syfte: ge ett belagt tal för påståendet i artikeln och EARSeL-abstractet att
+en växande litteratur läser förflyttningar av ljusets tyngdpunkt som förändring.
+Sökningen gäller titel och abstract i OpenAlex (`title_and_abstract.search`),
+körd 2026-11-29 med `tools/literature_count_openalex.py`. Talen är träffar på
+nyckelord. Studierna är inte lästa och inte klassificerade.
+
+Söktermer.
+NTL = "nighttime light" OR "night-time light" OR "nighttime lights".
+Tyngdpunkt = "gravity center" OR "center of gravity" OR "centre of gravity"
+OR "standard deviational ellipse" OR "standard deviation ellipse" OR "mean center".
+Förändring = "urban expansion" OR "spatiotemporal" OR "change detection" OR
+"dynamics" OR "time series".
+
+| Sökning | Antal |
+|---|---|
+| NTL | 6 183 |
+| NTL och förändring | 1 973 |
+| NTL och tyngdpunkt | 114 |
+| NTL, tyngdpunkt och "population" i titel eller abstract | 23 |
+| NTL och tyngdpunkt, fulltextsökning (`search`) | 837 |
+
+De 114 per år: 2015 1, 2018 3, 2019 2, 2020 8, 2021 6, 2022 13, 2023 24,
+2024 16, 2025 17, 2026 24 (hittills). 94 är från 2022 eller senare.
+106 har minst en författare i Kina (USA 3, övriga ≤ 2).
+Ord i titlarna: urban 55, carbon 27, econom 14, land 17, energy 6,
+population 1. De flesta mäter alltså tyngdpunkten för urbanisering,
+utsläpp eller ekonomi, inte för befolkning.
+
+Listan med alla 114 (OpenAlex-id, DOI, år, titel, tidskrift, citeringar):
+`docs/literature/ntl_centre_openalex.csv`.
+
+Följd för artikeln. Vårt test gäller befolkningens läge. Påståendet om brus
+gäller därför studier som tolkar förflyttningen som omfördelning av
+befolkning. För tyngdpunkter av utsläpp och ekonomi har vi inget facit.
+Använt i EARSeL-abstractet 2026-11-29 ("114 studies … 94 from 2022 onwards,
+106 with authors in China, 23 refer to population in the abstract").
+
+Att göra före inlämning till *Annals*: gå igenom de 114 (och ett urval av
+fulltextträffarna) och klassificera vad som mäts (befolkning, ekonomi,
+utsläpp, bebyggelse), skala, period, om sensorbytet 2013 passeras och om
+resultatet valideras mot folkräkning. Komplettera med Google Scholar.
